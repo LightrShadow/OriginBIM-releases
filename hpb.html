@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OriginHPB · High-performance building</title><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#101214">
+<meta name="description" content="High-performance building indicators: draw your building as rooms, add windows and doors, and see its energy use and the targets it meets.">
+<style>
+:root{--bg:#0d0f11;--panel:#121518;--edge:#ffffff1f;--ink:#f3f4f5;--muted:#a3a9b0;--accent:#c24d79;--good:#5cc48d;--bad:#ef7a6b;--glass:#5aa9e6;--room:#1b2128;--roomSel:#26313c;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{border:0;background:#ffffff10;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}button:hover{background:#ffffff1c}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.primary{background:#fff;color:#111;font-weight:600}.primary:hover{background:#e9e9ea}
+header{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--edge);background:var(--panel);z-index:3}
+.brand{display:flex;align-items:baseline;gap:8px;color:inherit;text-decoration:none}.brand b{font-size:18px;letter-spacing:-.02em}.brand span{color:var(--muted);font-size:12px}
+#name{background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 8px;color:var(--ink);min-width:120px;max-width:240px}#name:hover,#name:focus{border-color:var(--edge)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}nav::-webkit-scrollbar{display:none}nav a{white-space:nowrap}nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}nav a[aria-current]{color:var(--ink);background:#ffffff14}nav a:hover{color:var(--ink)}nav small{font-size:10px;border:1px solid var(--edge);border-radius:6px;padding:1px 4px;margin-left:4px}
+main{position:fixed;top:56px;left:0;right:min(420px,40vw);bottom:0}
+#plan{width:100%;height:100%;display:block;touch-action:none;background:radial-gradient(circle at 50% 40%,#161b21,#0d0f11)}
+#plan .grid{stroke:#ffffff0c}#plan .grid.major{stroke:#ffffff1a}
+#plan .room rect{fill:var(--room);stroke:#c9d1d9;stroke-width:2;vector-effect:non-scaling-stroke;cursor:move}
+#plan .room.sel rect{fill:var(--roomSel);stroke:#fff}
+#plan .room text{fill:var(--ink);font-size:13px;pointer-events:none}#plan .room text.area{fill:var(--muted);font-size:11px}
+#plan .win{stroke:var(--glass);stroke-width:6;stroke-linecap:butt;vector-effect:non-scaling-stroke}
+#plan .door{stroke:#d29b5c;stroke-width:6;vector-effect:non-scaling-stroke}
+#plan .grip{fill:#fff;stroke:#111;stroke-width:1;cursor:nwse-resize}
+#plan .north text{fill:var(--ink);font-size:12px;font-weight:600}
+.tools{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap}
+.tools label{display:flex;align-items:center;gap:6px;background:#ffffff10;border-radius:10px;padding:4px 10px;color:var(--muted)}
+.tools input{width:56px;background:transparent;border:0;color:var(--ink);text-align:right}
+.hint{position:absolute;left:14px;bottom:14px;color:var(--muted);font-size:12px}
+#error{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#4a1d1d;border:1px solid #ef7a6b66;color:#ffd6cf;border-radius:10px;padding:7px 12px}
+aside{position:fixed;top:56px;right:0;bottom:0;width:min(420px,40vw);background:var(--panel);border-left:1px solid var(--edge);overflow-y:auto;padding:16px 18px 30px}
+aside h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px}.big{font-size:44px;font-weight:650;letter-spacing:-.04em;line-height:1}.unit{color:var(--muted)}
+.score{text-align:right}.score b{font-size:22px}
+.scale{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--good),#d9c45a 45%,var(--bad));margin:14px 0 22px}
+.scale i{position:absolute;top:-5px;width:3px;height:20px;background:#fff;border-radius:2px;transform:translateX(-50%)}.scale span{position:absolute;top:14px;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.verdict{background:#ffffff08;border:1px solid var(--edge);border-radius:12px;padding:10px 12px;color:var(--muted)}
+.tips{margin:0;padding:0;list-style:none}.tips li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff10}.tips li span{color:var(--good);white-space:nowrap}
+.locked{margin-top:14px;border:1px dashed #ffffff33;border-radius:12px;padding:12px}.locked p{color:var(--muted);margin:4px 0 10px}
+.fields{display:grid;grid-template-columns:1fr 1.3fr;gap:7px 10px;align-items:center;font-size:13px}
+.fields input,.fields select{width:100%;background:#ffffff10;border:1px solid var(--edge);border-radius:8px;padding:6px 8px}
+.fields select option{color:#111}
+.uv{grid-column:2;color:var(--muted);font-size:11px;margin-top:-4px}
+.opening{display:grid;grid-template-columns:1.1fr 1fr .8fr .8fr auto;gap:5px;align-items:center;margin:5px 0}
+.opening select,.opening input{width:100%;background:#ffffff10;border:1px solid var(--edge);border-radius:8px;padding:5px 6px;font-size:12px}
+.opening button{padding:5px 8px}
+.row{display:flex;gap:6px;margin-top:8px}
+.muted{color:var(--muted);font-size:12px}
+#start{position:fixed;inset:0;z-index:5;overflow-y:auto;background:radial-gradient(circle at 50% 20%,#1d2430,#0b0c0e 72%);display:grid;place-items:center;padding:24px 16px}
+#start .wrap{width:min(860px,100%)}
+#start .mark{display:flex;align-items:baseline;gap:10px;margin-bottom:28px}#start .mark b{font-size:30px;letter-spacing:-.03em}#start .mark span{color:var(--muted)}
+#start h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.03em;line-height:1.1;margin:0 0 10px;max-width:16em}
+#start .lead{color:var(--muted);max-width:40em;margin:0 0 26px;font-size:15px}
+#start .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#start .paths button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;white-space:normal;padding:18px;border-radius:16px;background:#ffffff0c;border:1px solid var(--edge);min-height:150px}
+#start .paths button:hover{background:#ffffff16;border-color:#ffffff40}
+#start .paths b{font-size:17px}#start .paths span{color:var(--muted);font-size:13px;flex:1}
+#start .paths em{font-style:normal;font-size:11px;border:1px solid var(--edge);border-radius:6px;padding:1px 6px;color:var(--muted)}#start .paths .free em{color:var(--good);border-color:#5cc48d66}
+#start .more{margin:18px 0 0;color:var(--muted);font-size:13px}#start .more a{color:var(--ink)}
+#start .screening{margin-top:26px;border-left:3px solid #f0b44c;padding:6px 12px;color:var(--muted);font-size:12px;max-width:52em}
+@media (max-width:820px){main{right:0;bottom:50vh}aside{top:50vh;width:100%;border-left:0;border-top:1px solid var(--edge)}nav a span{display:none}.brand span{display:none}
+ header{gap:6px;padding:0 10px}#name{min-width:0;width:120px}nav a{padding:8px 8px}nav small{display:none}
+ #start .paths{grid-template-columns:1fr}#start .paths button{min-height:0}}
+@media (max-width:480px){#name{display:none}}
+</style>
+<script type="module" src="hpb-app.mjs"></script></head>
+<body>
+<section id="start" hidden aria-label="OriginHPB start">
+ <div class="wrap">
+  <div class="mark"><b>OriginHPB</b><span>High-performance building</span></div>
+  <h1>How will your building perform, before it is built?</h1>
+  <p class="lead">Energy use and cooling over a year of real weather, the high-performance targets it meets, the measures that pay back, and the envelope's carbon over its life.</p>
+  <div class="paths">
+   <button id="goQuick" class="free"><b>Quick check</b><span>Draw the building as room blocks, add windows, pick walls, roof and glass. A result in a minute.</span><em>Free</em></button>
+   <button id="goPlans"><b>From plans</b><span>Bring in a PDF, a picture or a CAD plan, scale it, find or trace the walls, and analyse it.</span><em>Pro</em></button>
+   <button id="goModel"><b>Open an OriginBIM model</b><span>Analyse a model from OriginBIM: every target, the measures with payback, the envelope and the report.</span><em>Pro</em></button>
+  </div>
+  <p class="more">Or <a href="hpb-plan.html" id="goDraw">draw a floor plan from scratch</a><span id="goLastBox" hidden> · <a href="hpb-plan.html" id="goLast">carry on with your last floor plan</a></span></p>
+  <p class="screening">OriginHPB gives screening estimates for comparing designs early: one air volume, a year of hourly weather, representative values for constructions and costs. It is not a certified simulation; compliance and certification (ECBC, GRIHA, IGBC, LEED, DGNB and others) need a full simulation by a qualified consultant.</p>
+ </div>
+</section>
+<header>
+ <a class="brand" href="hpb.html?start" id="home" title="OriginHPB start"><b>OriginHPB</b><span>High-performance building</span></a>
+ <input id="name" aria-label="Project name" value="My building">
+ <nav aria-label="OriginHPB">
+  <a href="hpb.html#quick" aria-current="page">Quick check</a>
+  <a href="hpb-plan.html" id="toPlan">Floor plan<small>PRO</small></a>
+  <a href="#" id="fromPlans">From plans<small>PRO</small></a>
+  <a href="performance.html?hpb=model" id="toModel">Analyse a model<small>PRO</small></a>
+ </nav>
+</header>
+<main>
+ <svg id="plan" role="application" aria-label="Plan: rooms as blocks"></svg>
+ <div class="tools">
+  <button id="addRoom" class="primary">＋ Room</button>
+  <button id="delRoom">Delete room</button>
+  <label>Floors <input id="floors" type="number" min="1" max="60" step="1" value="2"></label>
+  <label>Floor height <input id="floorHeight" type="number" min="2.4" max="8" step="0.1" value="3"> m</label>
+  <label title="Which way is north: degrees the top of the plan is turned from north">North <input id="north" type="number" min="-180" max="360" step="15" value="0">°</label>
+  <button id="reset" title="Start again with the example rooms">Start again</button>
+ </div>
+ <div id="error" role="alert" hidden></div>
+ <p class="hint">Drag a room to move it · drag its corner to resize · rooms snap to half a metre</p>
+</main>
+<aside aria-label="Building and results">
+ <div class="hero"><div><div class="big" id="epi">—</div><div class="unit">kWh per m² a year</div></div><div class="score"><b id="met">—</b><div class="unit">targets met</div></div></div>
+ <div class="scale" id="scale" aria-hidden="true"></div>
+ <p class="verdict" id="verdict"></p>
+ <h2>Biggest improvements</h2>
+ <ul class="tips" id="tips"></ul>
+ <div class="locked" id="pro">
+  <b>See everything with OriginHPB Pro</b>
+  <p>Energy by month, all the targets with their values, every measure with its cost and payback, models from OriginBIM or your plans, and the report.</p>
+  <button id="full" class="primary">Full analysis</button>
+ </div>
+ <h2>Room</h2>
+ <div id="roomBox"></div>
+ <h2>Building</h2>
+ <div class="fields">
+  <label for="use">Use</label><select id="use"><option value="home">Home</option><option value="office">Office</option><option value="retail">Shop</option><option value="school">School</option></select>
+  <label for="weather">Weather</label><select id="weather"><option value="bengaluru-2025">Bengaluru · 2025</option><option value="file">Load a weather file (.epw)…</option></select>
+  <label for="wall">Walls</label><select id="wall"></select><span class="uv" id="wallU"></span>
+  <label for="roof">Roof</label><select id="roof"></select><span class="uv" id="roofU"></span>
+  <label for="glass">Glass</label><select id="glass"></select><span class="uv" id="glassU"></span>
+  <label for="shading">Sunshades over windows</label><select id="shading"><option value="0">None</option><option value="0.27">Short (15°)</option><option value="0.5">Medium (30°)</option><option value="1">Deep (45°)</option></select>
+ </div>
+ <input id="epw" type="file" accept=".epw" hidden>
+ <p class="muted">A quick check from room blocks: a screening estimate for comparing options, not a certified simulation.</p>
+</aside>
+</body></html>

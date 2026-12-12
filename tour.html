@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>OriginBIM Tour</title><link rel="icon" href="brand/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#101214">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+<style>
+:root{--glass:#16191dcc;--edge:#ffffff1f;--ink:#f3f4f5;--muted:#a3a9b0;--accent:#c24d79;font:14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#0d0f11;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+#stage{position:fixed;inset:0}#stage canvas{display:block;outline:none}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:14px;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px #0006}
+button,select,input{font:inherit;color:inherit}
+button{border:0;background:transparent;border-radius:10px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+button:hover{background:#ffffff14}button[aria-pressed=true]{background:#fff;color:#111}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#top{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:8px;padding:6px;pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 8px}.brand img{width:18px;height:22px}.brand b{font-weight:600;letter-spacing:-.02em}.brand span{color:var(--muted)}
+#name{max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.seg{display:flex;padding:3px;gap:2px}.seg button{padding:7px 14px}
+.spacer{flex:1}
+.actions{display:flex;padding:3px;gap:2px}
+#bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:center;width:min(760px,calc(100vw - 24px))}
+#stops{display:flex;gap:4px;padding:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}#stops:empty{display:none}
+#sun{display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:10px;padding:8px 12px;width:100%}
+.solar-diagram-controls{position:absolute;inset:0;pointer-events:none;z-index:3}.solar-diagram-controls button,.solar-cardinal{position:absolute;transform:translate(-50%,-50%);pointer-events:none}.solar-diagram-controls button{pointer-events:auto;border-radius:50%;height:34px;width:34px;padding:0;border:0;box-shadow:0 2px 8px #0005;touch-action:none;cursor:grab}.solar-sun-handle{font-size:23px;background:#fff7d2;color:#b57918}.solar-north-handle{font-size:13px;font-weight:600;background:#fff;color:#56697c}.solar-cardinal{font-size:12px;color:#fff;background:#0007;border-radius:5px;padding:3px}
+#sun input[type=range]{width:100%;accent-color:#f5b84b}
+#floors,#place{background:#ffffff12;border:1px solid var(--edge);border-radius:8px;padding:6px 8px;max-width:170px}#floors option,#place option{color:#111}
+#sun input[type=date]{background:#ffffff12;border:1px solid var(--edge);border-radius:8px;padding:5px 8px}
+#clock{font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+#hint{position:fixed;top:76px;left:50%;transform:translateX(-50%);padding:8px 14px;color:var(--muted);font-size:13px;transition:opacity .6s}
+#hint b{color:var(--ink);font-weight:600}
+#toast{position:fixed;top:120px;left:50%;transform:translateX(-50%);padding:9px 14px}
+#stick{position:fixed;left:max(24px,env(safe-area-inset-left));bottom:150px;width:128px;height:128px;border-radius:50%;touch-action:none}
+#stick i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#ffffffd9;box-shadow:0 4px 14px #0007}
+#lift{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:160px;display:flex;flex-direction:column;gap:6px;padding:6px}
+#lift button{width:52px;height:52px;font-size:18px}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#1d2430,#0b0c0e 70%);z-index:5}
+#start .card{width:min(560px,calc(100vw - 32px));padding:28px}
+#start h1{margin:0 0 4px;font-size:28px;letter-spacing:-.03em}#start p{margin:0 0 18px;color:var(--muted)}
+.list{display:grid;gap:6px}.list button{display:flex;justify-content:space-between;text-align:left;padding:12px 14px;background:#ffffff0d;border:1px solid var(--edge)}
+.list button span{color:var(--muted)}
+#start h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+@media (max-width:720px){.brand span,#name{display:none}.seg button{padding:7px 10px}#hint{display:none}}
+@media (hover:hover) and (pointer:fine){#stick,#lift{display:none!important}}
+</style>
+<script type="module" src="tour.mjs"></script></head>
+<body>
+<div id="stage" aria-label="Walkthrough"></div>
+<header id="top">
+ <div class="glass brand"><img src="brand/mark.svg" alt=""><b>Tour</b><span id="name"></span></div>
+ <div class="glass seg" role="group" aria-label="How to move">
+  <button data-mode="orbit" aria-pressed="true" title="Orbit: drag to turn round the model; W A S D to pan, Q E down and up">Orbit</button>
+  <button data-mode="walk" aria-pressed="false" title="Walk at eye height: W A S D to move, drag to look, Shift to run">Walk</button>
+  <button data-mode="fly" aria-pressed="false" title="Fly: W A S D to move, Q E down and up, drag to look">Fly</button>
+ </div>
+ <div class="spacer"></div>
+ <div class="glass actions">
+  <select id="floors" title="Floors: see one floor from above with the floors over it lifted away" aria-label="Floors"><option value="">Whole building</option></select>
+  <button id="sunPath" aria-pressed="false" title="Sun path: the sun's arc for the day and the year; drag the sun to change the time">Sun path</button>
+  <button id="real" aria-pressed="true" title="Realistic light: reflections, soft shadows, filmic colour">Realistic</button>
+  <button id="picture" title="Save a high-resolution picture of this view">Picture</button>
+  <button id="render" title="Render: a photo-real, path-traced picture of this project">Render</button>
+  <button id="design" title="Open this project in Design">Design</button>
+  <button id="openOther" title="Open another project">Open</button>
+ </div>
+</header>
+<div id="hint" class="glass" aria-live="polite"></div>
+<div id="toast" class="glass" role="status" hidden></div>
+<div id="stick" class="glass" aria-label="Move" hidden><i></i></div>
+<div id="lift" class="glass" hidden><button data-hold="up" aria-label="Up">▲</button><button data-hold="down" aria-label="Down">▼</button></div>
+<footer id="bottom">
+ <nav id="stops" class="glass" aria-label="Stops"></nav>
+ <div id="sun" class="glass" role="group" aria-label="Sun and shadows">
+  <button id="play" aria-label="Play the day" title="Play the day">▶</button>
+  <input id="time" type="range" min="5" max="20" step="0.05" value="10" aria-label="Time of day">
+  <output id="clock"></output>
+  <input id="date" type="date" aria-label="Date">
+  <select id="place" aria-label="Location" title="Where the sun is worked out for"><option value="">Project location</option></select>
+ </div>
+</footer>
+<section id="start" hidden>
+ <div class="card glass">
+  <h1>Tour</h1>
+  <p>Walk, fly and orbit through a building, with real sunlight, shadows and reflections.</p>
+  <div class="list" id="recent"></div>
+  <h2>Examples</h2>
+  <div class="list">
+   <button data-example="city-house">City house <span>Example</span></button>
+   <button data-example="timber-tower">Timber tower <span>Example</span></button>
+   <button data-example="desert-hq">Desert headquarters <span>Example</span></button>
+  </div>
+  <h2>From a file</h2>
+  <div class="list"><button id="pick">Open an OriginBIM file… <span>.obm</span></button></div>
+  <input id="file" type="file" accept=".obm,.obk,.originbim,.json" hidden>
+ </div>
+</section>
+</body></html>

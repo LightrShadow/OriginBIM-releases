@@ -1,0 +1,140 @@
+{
+ "format": "originbim-catalogue-index",
+ "version": 1,
+ "items": [
+  {
+   "id": "three-leg-stool-sample",
+   "name": "Three-leg stool",
+   "category": "Living room",
+   "tags": [
+    "stool",
+    "oak",
+    "seat"
+   ],
+   "description": "A small turned-seat stool in oak.",
+   "size": [
+    0.36,
+    0.36,
+    0.455
+   ],
+   "licence": "free-use",
+   "price": null,
+   "maker": {
+    "id": "originbim-samples",
+    "name": "OriginBIM samples"
+   },
+   "kind": "design",
+   "faces": 512,
+   "package": "items/three-leg-stool-sample.obcat",
+   "updated": "2026-12-11T00:00:00.000Z"
+  },
+  {
+   "id": "cone-pendant-lamp-sample",
+   "name": "Cone pendant lamp",
+   "category": "Lighting",
+   "tags": [
+    "pendant",
+    "lamp",
+    "ceiling",
+    "metal"
+   ],
+   "description": "A black metal cone shade on a cord, hung from the ceiling.",
+   "size": [
+    0.42,
+    0.42,
+    1
+   ],
+   "licence": "free-use",
+   "price": null,
+   "maker": {
+    "id": "originbim-samples",
+    "name": "OriginBIM samples"
+   },
+   "kind": "design",
+   "faces": 496,
+   "package": "items/cone-pendant-lamp-sample.obcat",
+   "updated": "2026-12-11T00:00:00.000Z"
+  },
+  {
+   "id": "slatted-planter-sample",
+   "name": "Slatted planter",
+   "category": "Outdoor",
+   "tags": [
+    "planter",
+    "teak",
+    "garden"
+   ],
+   "description": "A long teak planter with low planting.",
+   "size": [
+    0.9,
+    0.44,
+    0.7
+   ],
+   "licence": "free-use",
+   "price": null,
+   "maker": {
+    "id": "originbim-samples",
+    "name": "OriginBIM samples"
+   },
+   "kind": "design",
+   "faces": 1388,
+   "package": "items/slatted-planter-sample.obcat",
+   "updated": "2026-12-11T00:00:00.000Z"
+  },
+  {
+   "id": "pebble-side-table-sample",
+   "name": "Pebble side table",
+   "category": "Living room",
+   "tags": [
+    "side table",
+    "stone",
+    "converted"
+   ],
+   "description": "Converted from an OBJ file: a stone top on a slim stem.",
+   "size": [
+    0.56,
+    0.44,
+    0.49
+   ],
+   "licence": "free-use",
+   "price": null,
+   "maker": {
+    "id": "originbim-samples",
+    "name": "OriginBIM samples"
+   },
+   "kind": "mesh",
+   "faces": 2496,
+   "package": "items/pebble-side-table-sample.obcat",
+   "updated": "2026-12-11T00:00:00.000Z"
+  },
+  {
+   "id": "walnut-writing-desk-sample",
+   "name": "Walnut writing desk",
+   "category": "Office",
+   "tags": [
+    "desk",
+    "walnut",
+    "drawer"
+   ],
+   "description": "A paid sample: it shows how a locked item looks. Buying is not open yet.",
+   "size": [
+    1.2,
+    0.6,
+    0.75
+   ],
+   "licence": "standard",
+   "price": {
+    "amount": 499,
+    "currency": "INR"
+   },
+   "maker": {
+    "id": "originbim-samples",
+    "name": "OriginBIM samples"
+   },
+   "kind": "design",
+   "faces": 84,
+   "package": "items/walnut-writing-desk-sample.obcat",
+   "updated": "2026-12-11T00:00:00.000Z"
+  }
+ ]
+}
