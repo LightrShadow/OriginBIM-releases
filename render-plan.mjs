@@ -1,0 +1,1 @@
+const n=1280;function o(e){const r=e("render.full");return{maxLong:r?7680:1280,mark:!r,layers:e("render.layers"),queue:e("render.queue"),panorama:e("render.panorama"),branding:e("render.branding")}}export{o as limitsOf,n as previewLong};

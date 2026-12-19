@@ -1,0 +1,1 @@
+function t(r={}){const e=parseFloat(String(r.height??"").replace(",","."));if(Number.isFinite(e)&&e>1&&e<600)return e;const i=parseFloat(r["building:levels"]??"");if(Number.isFinite(i)&&i>=1&&i<200)return Math.round(i*3.2*10)/10}export{t as mappedHeight};

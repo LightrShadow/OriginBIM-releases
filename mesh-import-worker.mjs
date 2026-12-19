@@ -1,0 +1,1 @@
+import{importModel as o}from"./mesh-import.mjs";self.onmessage=async a=>{const{files:r,options:t}=a.data??{};try{const s=await Promise.all(r.map(async e=>({name:e.name,bytes:new Uint8Array(await e.arrayBuffer())})));self.postMessage({result:await o(s,t)})}catch(s){self.postMessage({error:s instanceof Error?s.message:String(s)})}};
