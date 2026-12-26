@@ -1,0 +1,1 @@
+import{modelIssues as r}from"./model-checks.mjs";import{quantitySchedule as o}from"./quantities.mjs";self.onmessage=({data:e})=>{try{self.postMessage({revision:e.revision,issues:r(e.project),quantities:o(e.project)})}catch(s){self.postMessage({revision:e.revision,error:s.message})}};

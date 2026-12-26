@@ -1,0 +1,78 @@
+/* The typeface and colours of every app beside OriginBIM (Render, Climate, Projects). They follow the
+   theme OriginBIM is in when it opens them (?theme=light|dark, see app-theme.js). Opened on its own an
+   app that shows pictures is dark; one for reading and writing says <html data-theme="light">.
+   An app never sets a colour of its own: it takes one of these (docs/design-language/README.md). */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('vendor/plex-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('vendor/plex-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('vendor/plex-sans-600.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+:root {
+  --lift: 255 255 255;
+  --glass: #1e2023d9;
+  --panel: #1e2023;
+  --edge: #ffffff1f;
+  --ink: #f2f2f0;
+  --muted: #a5aab2;
+  --accent: #dc6b7e;
+  --main: #8b2635;
+  --main-ink: #f2f2f0;
+  --main-hover: #a83244;
+  --page: #111214;
+  --page-lit: #282b30;
+  --good: #5cc48d;
+  --bad: #ef7a6b;
+  --warm: #d99b26;
+  --card: #1e2023;
+  --field: #282b30;
+  --field-hover: #34383e;
+  --slate: #7fa9c2;
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --lift: 24 25 27;
+  --glass: #ffffffe0;
+  --panel: #f7f7f6;
+  --edge: #18191b1f;
+  --ink: #18191b;
+  --muted: #636870;
+  --accent: #a83244;
+  --page: #efefed;
+  --page-lit: #ffffff;
+  --good: #2f7a4b;
+  --bad: #b23a3a;
+  --warm: #a87412;
+  --card: #ffffff;
+  --field: #efefed;
+  --field-hover: #e4e4e1;
+  --slate: #4a7c9b;
+  color-scheme: light;
+}
+/* The mark is charcoal; on the dark theme it is shown in white. */
+:root:not([data-theme='light']) :is(.brand, .mark) img {
+  filter: brightness(0) invert(0.95);
+}
+/* Figures that stand under each other or change in place keep their width. */
+table,
+output,
+.big,
+.stat b,
+.highlight b {
+  font-variant-numeric: tabular-nums;
+}

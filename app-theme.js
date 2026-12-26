@@ -1,0 +1,1 @@
+(()=>{let e=new URLSearchParams(location.search).get("theme");try{e?sessionStorage.setItem("originbim-app-theme",e):e=sessionStorage.getItem("originbim-app-theme")}catch(t){console.debug("app-theme: storage is not available",t)}(e==="light"||e==="dark")&&(document.documentElement.dataset.theme=document.documentElement.dataset.appearance=e)})();
